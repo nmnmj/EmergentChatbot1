@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WordPress AI Chatbot Plugin Demo</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: white;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .header h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .header p {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 60px 0;
+        }
+        
+        .feature {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: transform 0.3s ease;
+        }
+        
+        .feature:hover {
+            transform: translateY(-5px);
+        }
+        
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+        
+        .feature h3 {
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+        }
+        
+        .installation {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 40px;
+            border-radius: 15px;
+            margin: 40px 0;
+            border-left: 5px solid #4CAF50;
+        }
+        
+        .installation h2 {
+            color: #4CAF50;
+            margin-bottom: 20px;
+        }
+        
+        .step {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 10px;
+            border-left: 4px solid #4CAF50;
+        }
+        
+        .step-number {
+            background: #4CAF50;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-weight: bold;
+        }
+        
+        .download-section {
+            text-align: center;
+            margin: 60px 0;
+        }
+        
+        .download-btn {
+            display: inline-block;
+            background: #4CAF50;
+            color: white;
+            padding: 20px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 1.2rem;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(76, 175, 80, 0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .download-btn:hover {
+            background: #45a049;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(76, 175, 80, 0.4);
+        }
+        
+        .demo-notice {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 40px 0;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .code-block {
+            background: rgba(0, 0, 0, 0.5);
+            padding: 15px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            margin: 10px 0;
+            border-left: 4px solid #4CAF50;
+        }
+    </style>
+    
+    <!-- Include the chatbot CSS and JS -->
+    <link rel="stylesheet" href="/wordpress-plugin/ai-chatbot-widget/assets/chatbot.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🤖 WordPress AI Chatbot Plugin</h1>
+            <p>Embed the same intelligent chatbot from your main application directly into any WordPress website with zero configuration required!</p>
+        </div>
+        
+        <div class="demo-notice">
+            <h3>👆 Live Demo Active!</h3>
+            <p>The AI chatbot is already running on this page. Look for the blue chat bubble in the bottom-right corner. Click it to experience the full functionality including contact collection, AI responses, and session management!</p>
+        </div>
+        
+        <div class="features">
+            <div class="feature">
+                <div class="feature-icon">🧠</div>
+                <h3>AI-Powered Responses</h3>
+                <p>Uses the same GPT models and knowledge base as your main application for intelligent, contextual customer support.</p>
+            </div>
+            
+            <div class="feature">
+                <div class="feature-icon">📝</div>
+                <h3>Contact Collection</h3>
+                <p>Automatically collects visitor name and phone number before starting conversations, just like your main app.</p>
+            </div>
+            
+            <div class="feature">
+                <div class="feature-icon">💾</div>
+                <h3>Session Persistence</h3>
+                <p>Maintains conversation history across page refreshes and browser sessions for seamless user experience.</p>
+            </div>
+            
+            <div class="feature">
+                <div class="feature-icon">📧</div>
+                <h3>Email Transcripts</h3>
+                <p>Sends complete chat transcripts via email when conversations end, connecting to your existing email system.</p>
+            </div>
+            
+            <div class="feature">
+                <div class="feature-icon">🎨</div>
+                <h3>WordPress Integration</h3>
+                <p>Full WordPress admin panel for customization, shortcode support, and seamless theme integration.</p>
+            </div>
+            
+            <div class="feature">
+                <div class="feature-icon">📱</div>
+                <h3>Mobile Responsive</h3>
+                <p>Optimized for all devices with touch-friendly interface and proper mobile viewport handling.</p>
+            </div>
+        </div>
+        
+        <div class="installation">
+            <h2>🚀 Installation Guide</h2>
+            
+            <div class="step">
+                <span class="step-number">1</span>
+                <strong>Download Plugin:</strong> Get the ai-chatbot-widget.zip file from the download section below.
+            </div>
+            
+            <div class="step">
+                <span class="step-number">2</span>
+                <strong>Upload to WordPress:</strong> Go to Plugins → Add New → Upload Plugin and select the zip file.
+            </div>
+            
+            <div class="step">
+                <span class="step-number">3</span>
+                <strong>Activate:</strong> Click "Install Now" then "Activate Plugin" when installation completes.
+            </div>
+            
+            <div class="step">
+                <span class="step-number">4</span>
+                <strong>Configure:</strong> Go to Settings → AI Chatbot to customize position, colors, and welcome message.
+            </div>
+            
+            <div class="step">
+                <span class="step-number">5</span>
+                <strong>Done!</strong> Your chatbot will automatically appear on your WordPress site based on your settings.
+            </div>
+        </div>
+        
+        <div class="installation">
+            <h2>📝 Usage Options</h2>
+            
+            <h3>Automatic Display</h3>
+            <p>The chatbot appears automatically based on your "Display Pages" setting in the WordPress admin.</p>
+            
+            <h3>Shortcode Usage</h3>
+            <p>Use shortcodes for custom placement:</p>
+            
+            <div class="code-block">
+                [ai_chatbot]
+            </div>
+            
+            <p>With custom attributes:</p>
+            <div class="code-block">
+                [ai_chatbot position="bottom-left" theme="green" welcome_message="Hello! Need help?"]
+            </div>
+            
+            <h3>Available Attributes</h3>
+            <ul>
+                <li><strong>position:</strong> bottom-right, bottom-left, top-right, top-left</li>
+                <li><strong>theme:</strong> blue, green, purple, dark</li>
+                <li><strong>welcome_message:</strong> Custom greeting text</li>
+            </ul>
+        </div>
+        
+        <div class="download-section">
+            <h2>📦 Download WordPress Plugin</h2>
+            <p>Ready-to-install WordPress plugin package:</p>
+            <a href="/wordpress-plugin/ai-chatbot-widget.zip" class="download-btn" download>
+                ⬇️ Download ai-chatbot-widget.zip
+            </a>
+            <p style="margin-top: 20px; opacity: 0.8;">
+                File size: ~50KB | Compatible with WordPress 5.0+ | PHP 7.4+
+            </p>
+        </div>
+        
+        <div class="installation">
+            <h2>⚙️ Configuration Options</h2>
+            <p>After installation, customize your chatbot through WordPress Admin → Settings → AI Chatbot:</p>
+            
+            <ul>
+                <li><strong>Widget Position:</strong> Choose corner placement</li>
+                <li><strong>Theme Color:</strong> Match your brand colors</li>
+                <li><strong>Welcome Message:</strong> Customize the greeting</li>
+                <li><strong>Display Pages:</strong> All pages, home only, posts, or pages</li>
+                <li><strong>Auto Open Delay:</strong> Seconds before showing chat bubble</li>
+                <li><strong>Typing Indicator:</strong> Enable/disable "..." animation</li>
+                <li><strong>Contact Collection:</strong> Require name/phone before chat</li>
+            </ul>
+        </div>
+        
+        <div class="demo-notice">
+            <h3>🎯 Perfect For</h3>
+            <ul>
+                <li>E-commerce websites needing customer support</li>
+                <li>Service businesses wanting to capture leads</li>
+                <li>SaaS companies providing product assistance</li>
+                <li>Any WordPress site looking to improve engagement</li>
+            </ul>
+        </div>
+    </div>
+    
+    <!-- Initialize the chatbot with demo settings -->
+    <script>
+        // Simulate WordPress settings object
+        window.aicw_settings = {
+            ajax_url: 'https://aichathelper.preview.emergentagent.com/api', // Direct API URL for demo
+            api_url: 'https://aichathelper.preview.emergentagent.com/api',
+            nonce: 'demo_nonce',
+            position: 'bottom-right',
+            theme_color: '#2563eb',
+            welcome_message: 'What brings you to our site today?',
+            enable_typing: '1',
+            collect_contact: '1',
+            auto_open_delay: '3'
+        };
+    </script>
+    <script src="/wordpress-plugin/ai-chatbot-widget/assets/chatbot.js"></script>
+    
+    <!-- Demo-specific overrides for direct API access -->
+    <script>
+        jQuery(document).ready(function($) {
+            // Override the API call method for demo to use direct API
+            if (window.AIChatbotWidget) {
+                const originalCallAPI = window.AIChatbotWidget.prototype.callAPI;
+                
+                window.AIChatbotWidget.prototype.callAPI = async function(action, data) {
+                    if (action === 'aicw_chat') {
+                        // Direct API call for chat
+                        const apiData = {
+                            message: data.message,
+                            session_id: data.session_id
+                        };
+                        
+                        if (data.contact_name && data.contact_phone) {
+                            apiData.contact_info = {
+                                name: data.contact_name,
+                                phone: data.contact_phone
+                            };
+                        }
+                        
+                        try {
+                            const response = await fetch('https://aichathelper.preview.emergentagent.com/api/chat', {
+                                method: 'POST',
+                                headers: { 'Content-Type': 'application/json' },
+                                body: JSON.stringify(apiData)
+                            });
+                            
+                            const result = await response.json();
+                            return { success: true, data: result };
+                        } catch (error) {
+                            return { success: false, data: error.message };
+                        }
+                    } else if (action === 'aicw_end_chat') {
+                        // Direct API call for end chat
+                        try {
+                            await fetch(`https://aichathelper.preview.emergentagent.com/api/chat/${data.session_id}/end`, {
+                                method: 'POST'
+                            });
+                            return { success: true, data: { message: 'Chat ended successfully' } };
+                        } catch (error) {
+                            return { success: false, data: error.message };
+                        }
+                    }
+                };
+            }
+        });
+    </script>
+</body>
+</html>
